@@ -1,0 +1,138 @@
+/* ==========================================================================
+   /design-system/ds-bridge.css
+   PUENTE DE MIGRACIÓN: Aplica el estilo Apple a las clases HTML existentes.
+   ========================================================================== */
+
+/* 1. Mapeo del Body y Layout Base */
+body {
+  font-family: var(--ds-font-sans);
+  background-color: var(--ds-bg-page);
+  color: var(--ds-text-title);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s;
+}
+
+/* 2. Mapeo de Artículos (Transformados a Apple Cards) */
+.article {
+  background: var(--ds-bg-card);
+  border-radius: var(--ds-radius-card);
+  padding: 48px;
+  box-shadow: var(--ds-shadow-apple);
+  border: none;
+  margin-bottom: 40px;
+}
+.article h1 {
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  color: var(--ds-text-title);
+  margin-bottom: 24px;
+  line-height: 1.1;
+}
+.article h2 {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  border-bottom: 1px solid var(--ds-border-light);
+  padding-bottom: 12px;
+  margin: 48px 0 20px;
+}
+.lead {
+  font-size: 21px;
+  color: var(--ds-text-body);
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+/* 3. Mapeo de Tablas a Diseño Científico Limpio */
+.tablewrap {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+  border: 1px solid var(--ds-border-light);
+  margin: 32px 0;
+  background: var(--ds-bg-card);
+}
+table { width: 100%; border-collapse: collapse; }
+th {
+  background: var(--ds-bg-page);
+  color: var(--ds-text-title);
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--ds-border-light);
+}
+td {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--ds-border-light);
+  color: var(--ds-text-body);
+  font-size: 15px;
+}
+tr:last-child td { border-bottom: none; }
+
+/* 4. Mapeo de Cards Antiguas (Rutas, Capítulos, etc.) */
+.card, .route-card, .chapter-list a {
+  background: var(--ds-bg-card);
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: var(--ds-shadow-apple);
+  border: 1px solid transparent; /* Apple no suele usar bordes, usa sombras */
+  transition: var(--ds-transition);
+}
+.card:hover, .route-card:hover, .chapter-list a:hover {
+  transform: scale(1.02);
+}
+.card h3, .route-card strong, .chapter-list b {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ds-text-title);
+}
+
+/* 5. Mapeo de Badges / Tags */
+.tag {
+  background: var(--ds-bg-page);
+  color: var(--ds-text-title);
+  border: 1px solid var(--ds-border-light);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* 6. Mapeo del Índice Lateral (TOC) */
+.toc {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0 20px 0 0;
+}
+.toc strong {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ds-text-body);
+}
+.toc a {
+  color: var(--ds-text-body);
+  border-left: 2px solid var(--ds-border-light);
+  transition: var(--ds-transition);
+}
+.toc a.active {
+  color: var(--ds-text-link);
+  border-left-color: var(--ds-text-link);
+  font-weight: 600;
+}
+
+/* 7. Callouts Antiguos */
+.callout {
+  background: var(--ds-bg-page);
+  border: none;
+  border-left: 4px solid var(--ds-text-link);
+  border-radius: 0 16px 16px 0;
+  padding: 24px;
+}

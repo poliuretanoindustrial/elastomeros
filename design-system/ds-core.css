@@ -1,0 +1,139 @@
+/* ==========================================================================
+   /design-system/ds-core.css (VERSIÓN APPLE / CLEAN LUXURY)
+   ========================================================================== */
+
+:root {
+  /* Paleta Apple - Modo Claro (Por defecto) */
+  --ds-bg-page: #f5f5f7; /* El clásico gris perlado de Apple */
+  --ds-bg-card: #ffffff;
+  --ds-bg-nav: rgba(255, 255, 255, 0.72);
+  
+  --ds-text-title: #1d1d1f; /* Negro suave de Apple */
+  --ds-text-body: #86868b;
+  --ds-text-link: #06c; /* Azul Apple */
+  
+  --ds-border-light: rgba(0, 0, 0, 0.05);
+
+  /* Tipografía Nativa Apple (SF Pro / San Francisco) */
+  --ds-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  
+  /* Curvas y Sombras Apple */
+  --ds-radius-card: 30px;
+  --ds-radius-btn: 980px;
+  --ds-shadow-apple: 0 4px 24px rgba(0, 0, 0, 0.04), 0 20px 40px rgba(0, 0, 0, 0.04);
+  --ds-transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Paleta Apple - Modo Oscuro */
+html.ds-dark {
+  --ds-bg-page: #000000; /* Negro puro OLED */
+  --ds-bg-card: #1c1c1e; /* Gris oscuro Apple */
+  --ds-bg-nav: rgba(0, 0, 0, 0.72);
+  
+  --ds-text-title: #f5f5f7;
+  --ds-text-body: #a1a1a6;
+  --ds-text-link: #2997ff;
+  
+  --ds-border-light: rgba(255, 255, 255, 0.1);
+  --ds-shadow-apple: 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* Reset Base */
+.ds-base {
+  font-family: var(--ds-font-sans);
+  background-color: var(--ds-bg-page);
+  color: var(--ds-text-title);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.3s;
+}
+
+/* Navegación Apple (Fina, translúcida, pegada arriba) */
+.ds-nav-apple {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--ds-bg-nav);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--ds-border-light);
+  height: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 12px;
+  letter-spacing: -0.01em;
+}
+.ds-nav-content {
+  max-width: 1000px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+.ds-nav-apple a {
+  color: var(--ds-text-title);
+  text-decoration: none;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+.ds-nav-apple a:hover { opacity: 1; }
+
+/* Botones Apple */
+.ds-btn-apple {
+  background: var(--ds-text-title);
+  color: var(--ds-bg-page);
+  border: none;
+  border-radius: var(--ds-radius-btn);
+  padding: 12px 22px;
+  font-size: 15px;
+  font-weight: 400;
+  text-decoration: none;
+  display: inline-block;
+  cursor: pointer;
+  transition: var(--ds-transition);
+}
+.ds-btn-apple:hover { transform: scale(1.03); }
+.ds-btn-link {
+  color: var(--ds-text-link);
+  font-size: 19px;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+.ds-btn-link:hover { text-decoration: underline; }
+
+/* Tarjetas (Bento) Apple */
+.ds-apple-card {
+  background: var(--ds-bg-card);
+  border-radius: var(--ds-radius-card);
+  padding: 40px;
+  box-shadow: var(--ds-shadow-apple);
+  transition: var(--ds-transition);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.ds-apple-card:hover {
+  transform: scale(1.02);
+}
+
+/* Tipografía de Títulos Apple */
+.ds-headline {
+  font-size: clamp(40px, 8vw, 80px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  margin: 0;
+  color: var(--ds-text-title);
+}
+.ds-subheadline {
+  font-size: clamp(20px, 3vw, 28px);
+  font-weight: 400;
+  letter-spacing: 0.004em;
+  color: var(--ds-text-title);
+  margin-top: 12px;
+}
